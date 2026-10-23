@@ -1,4 +1,4 @@
-local W = setmetatable({
+local M = setmetatable({
 	v = swayimg.viewer,
 	g = swayimg.gallery,
 	s = swayimg.slideshow,
@@ -53,16 +53,16 @@ end
 
 -- GALLERY
 
-W.g.padding_size = 20
-W.g.border_size  = 5
-W.g.window_color     = 0xFFfbf1c7
-W.g.border_color     = 0xFF9C000e
-W.g.selected_color   = 0xFFfbf1c7
-W.g.unselected_color = 0xFFfbf1c7
+M.g.padding_size = 20
+M.g.border_size  = 5
+M.g.window_color     = 0xFFfbf1c7
+M.g.border_color     = 0xFF9C000e
+M.g.selected_color   = 0xFFfbf1c7
+M.g.unselected_color = 0xFFfbf1c7
 
-W.v.mark_color = 0xFF8ec07c
-W.g.mark_color = 0xFF8ec07c
-W.s.mark_color = 0xFF8ec07c
+M.v.mark_color = 0xFF8ec07c
+M.g.mark_color = 0xFF8ec07c
+M.s.mark_color = 0xFF8ec07c
 
 -- BINDINGS
 
@@ -94,17 +94,17 @@ local bind = function(mode, sequence, action)
 end
 
 local next_frame = function()
-	W.frame = math.min(W.get_image().frames, W.frame + 1)
+	M.frame = math.min(M.get_image().frames, M.frame + 1)
 end
 
 local prev_frame = function()
-	W.frame = math.max(0, W.frame - 1)
+	M.frame = math.max(0, M.frame - 1)
 end
 
 local zoom_in = function()
 	local mouse = swayimg.get_mouse_pos()
-	local scale = W.scale
-	W.set_abs_scale(
+	local scale = M.scale
+	M.set_abs_scale(
 		scale + scale / 10,
 		mouse.x,
 		mouse.y
@@ -113,8 +113,8 @@ end
 
 local zoom_out = function()
 	local mouse = swayimg.get_mouse_pos()
-	local scale = W.scale
-	W.set_abs_scale(
+	local scale = M.scale
+	M.set_abs_scale(
 		scale - scale / 10,
 		mouse.x,
 		mouse.y
@@ -123,32 +123,32 @@ end
 
 local is_image_fitting = function()
 	local wsize = swayimg.get_window_size()
-	local img   = W.get_image()
+	local img   = M.get_image()
 
 	-- maybe rounding issue?
 	return
-		(img.width  * W.scale) <= wsize.width and
-		(img.height * W.scale) <= wsize.height
+		(img.width  * M.scale) <= wsize.width and
+		(img.height * M.scale) <= wsize.height
 end
 
 local position_change = function(direction)
 	local horizontal_directions = {
-		left  = W.get_position().x + 100,
-		right = W.get_position().x - 100,
+		left  = M.get_position().x + 100,
+		right = M.get_position().x - 100,
 	}
 	local vertical_directions = {
-		up    = W.get_position().y + 100,
-		down  = W.get_position().y - 100,
+		up    = M.get_position().y + 100,
+		down  = M.get_position().y - 100,
 	}
 
-	W.set_abs_position(
-		horizontal_directions[direction] or W.get_position().x,
-		vertical_directions[direction]   or W.get_position().y
+	M.set_abs_position(
+		horizontal_directions[direction] or M.get_position().x,
+		vertical_directions[direction]   or M.get_position().y
 	)
 end
 
 local trash_current = function()
-	local img = W.get_image()
+	local img = M.get_image()
 	if img == nil then
 		return
 	end
@@ -190,7 +190,7 @@ bind({'v','g','s'}, 'i', function()
 	swayimg.text.visible = not swayimg.text.visible
 end)
 bind({'v','g','s'}, 't', function()
-	W.mark_image()
+	M.mark_image()
 end)
 bind({'v','g','s'}, 'Shift+F', function()
 	swayimg.fullscreen = not swayimg.fullscreen
@@ -208,23 +208,23 @@ bind({'v','g','s'}, 's',            function() mode_toggle('slideshow', 'gallery
 
 
 -- SINGLE IMAGE VIEWER
-local mnext = function() W.open('next') end
-local mprev = function() W.open('prev') end
+local mnext = function() M.open('next') end
+local mprev = function() M.open('prev') end
 bind({'v','s'}, {'next',        'n', 'Shift+p',       'space'}, mnext)
 bind({'v','s'}, {'prior', 'Shift+n',       'p', 'Shift+space'}, mprev)
 bind({'V','S'}, {'ScrollDown', 'MouseSide'},  mnext)
 bind({'V','S'}, {'ScrollUp',   'MouseExtra'}, mprev)
 
-bind({'v','s'}, 'Home', function() W.open('first') end)
-bind({'v','s'}, 'End',  function() W.open('last') end)
+bind({'v','s'}, 'Home', function() M.open('first') end)
+bind({'v','s'}, 'End',  function() M.open('last') end)
 
 bind({'v','s'}, 'plus',            zoom_in)
 bind({'v','s'}, 'minus',           zoom_out)
 bind({'V','S'}, 'Ctrl+ScrollUp',   zoom_in)
 bind({'V','S'}, 'Ctrl+ScrollDown', zoom_out)
-bind({'v','s'}, 'equal',           W.reset)
+bind({'v','s'}, 'equal',           M.reset)
 
-bind({'v','s'}, 'c',     function() W.set_fix_position('center') end)
+bind({'v','s'}, 'c',     function() M.set_fix_position('center') end)
 
 -- change position or image based on image scaling
 for pdir, odir in pairs({
@@ -235,7 +235,7 @@ for pdir, odir in pairs({
 }) do
 	bind({'v','s'}, pdir, function()
 		if   is_image_fitting()
-		then W.open(odir)
+		then M.open(odir)
 		else position_change(pdir)
 		end
 	end)
@@ -246,25 +246,25 @@ bind({'v','s'}, ',', prev_frame)
 
 -- VIEWER
 
-bind('v', 'r',       function() W.rotate(90)  end)
-bind('v', 'Shift+r', function() W.rotate(270) end)
+bind('v', 'r',       function() M.rotate(90)  end)
+bind('v', 'Shift+r', function() M.rotate(270) end)
 
-bind('v', 'm',       W.flip_vertical)
-bind('v', 'Shift+m', W.flip_horizontal)
+bind('v', 'm',       M.flip_vertical)
+bind('v', 'Shift+m', M.flip_horizontal)
 
 
 -- GALLERY
 
 bind('G', 'MouseLeft',  function() swayimg.mode = 'viewer' end)
 
-bind('g', 'Left',       function() W.select('left') end)
-bind('g', 'Right',      function() W.select('right') end)
-bind('g', 'Up',         function() W.select('up') end)
-bind('g', 'Down',       function() W.select('down') end)
-bind('G', 'ScrollUp',   function() W.select('pgup') end)
-bind('G', 'ScrollDown', function() W.select('pgdown') end)
-bind('g', 'Home',       function() W.select('first') end)
-bind('g', 'End',        function() W.select('last') end)
+bind('g', 'Left',       function() M.select('left') end)
+bind('g', 'Right',      function() M.select('right') end)
+bind('g', 'Up',         function() M.select('up') end)
+bind('g', 'Down',       function() M.select('down') end)
+bind('G', 'ScrollUp',   function() M.select('pgup') end)
+bind('G', 'ScrollDown', function() M.select('pgdown') end)
+bind('g', 'Home',       function() M.select('first') end)
+bind('g', 'End',        function() M.select('last') end)
 
 
 

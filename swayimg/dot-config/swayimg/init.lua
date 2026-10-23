@@ -27,6 +27,15 @@ swayimg.text.visible = false
 
 swayimg.imagelist.adjacent = true
 
+swayimg.format_conf = {
+	ttf = {
+		enable = false,
+	},
+	video = {
+		enable = false,
+	},
+}
+
 
 -- ALL
 for _, mode in ipairs({'viewer', 'slideshow', 'gallery'}) do

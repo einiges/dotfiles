@@ -42,9 +42,9 @@ end
 
 local mouse = function ()
 	hl.bind('SUPER + mouse:272', hl.dsp.window.drag(), { mouse = true })
-	hl.bind('SUPER + mouse:273', hl.dsp.window.resize(), { mouse = true })
-	--hl.bind('SUPER + SHIFT + mouse:273', hl.dsp.window.resize({ keep_aspect_ratio = true }), { mouse = true })
-	hl.bind('SUPER + mouse:275', hl.dsp.window.float('toggle', 'activewindow'))
+	hl.bind('SUPER + mouse:273', hl.dsp.window.resize({ keep_aspect_ratio = true }), { mouse = true })
+	hl.bind('SUPER + ALT + mouse:273', hl.dsp.window.resize(), { mouse = true })
+	hl.bind('SUPER + mouse:275', hl.dsp.window.float({ action = 'toggle'}))
 	hl.bind('SUPER + mouse:274', hl.dsp.window.close('activewindow'))
 
 	hl.bind('SUPER + mouse_down', hl.dsp.focus({workspace = 'e+1', on_current_monitor = true}))
@@ -186,7 +186,7 @@ M.apply = function ()
 	hl.bind('SUPER + MOD5 + f', hl.dsp.layout('movetoroot'))
 
 	local workspaces = {
-		[1] = 'name:1',
+		[1] = '1',
 		[2] = '2',
 		[3] = '3',
 		[4] = '4',
@@ -209,9 +209,6 @@ M.apply = function ()
 
 	hl.bind('SUPER + minus', hl.dsp.workspace.toggle_special('special'))
 
-	hl.bind('SUPER + dead_circumflex', hl.dsp.focus({workspace = 'previous', on_current_monitor = true}))
-
-
 	-- move to workspace
 	for key, workspace in pairs(workspaces) do
 		hl.bind('SUPER + SHIFT + ' .. key, hl.dsp.window.move({
@@ -227,8 +224,8 @@ M.apply = function ()
 	hl.bind('SUPER         + g', hl.dsp.focus({monitor = '+1'}))
 	hl.bind('SUPER + SHIFT + h', hl.dsp.window.move({monitor = '-1', follow = false}))
 	hl.bind('SUPER + SHIFT + g', hl.dsp.window.move({monitor = '+1', follow = false}))
-	hl.bind('SUPER + CTRL  + h', hl.dsp.workspace.swap_monitors({ monitor1 = 'current', monitor2 = '-1'}))
-	hl.bind('SUPER + CTRL  + g', hl.dsp.workspace.swap_monitors({ monitor1 = 'current', monitor2 = '+1'}))
+	hl.bind('SUPER + ALT   + h', hl.dsp.workspace.swap_monitors({ monitor1 = 'current', monitor2 = '-1'}))
+	hl.bind('SUPER + ALT   + g', hl.dsp.workspace.swap_monitors({ monitor1 = 'current', monitor2 = '+1'}))
 
 	--
 	hl.bind('SUPER + b', hl.dsp.exec_cmd([[systemctl --user kill --signal=SIGUSR1 waybar]]), {release = true})

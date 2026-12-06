@@ -1,17 +1,19 @@
 
-
 --hl.on('workspace.move_to_monitor', function(workspace, new_monitor)
 --
---	-- local prev_monitor = '???'
---	-- if prev_monitor.width > prev_monitor.height
---	-- and new_monitor.width <  new_monitor.height
---	-- then
---	--     rotate clockwise
---	-- elseif prev_monitor.width < prev_monitor.height
---	-- and     new_monitor.width >  new_monitor.height
---	-- then
---	--     rotate counter clockwise
---	-- end
+--	local prev_monitor = '???'
+--	local prev_mon_orientation = H.monitor_orientation(prev_monitor)
+--	local new_mon_orientation = H.monitor_orientation(new_monitor)
+--
+--	if prev_mon_orientation == 'landscape' and new_mon_orientation == 'portrait'
+--	then
+--		-- rotate clockwise
+--	elseif prev_mon_orientation == 'portrait' and new_mon_orientation == 'landscape'
+--	then
+--		-- rotate counter clockwise
+--	else
+--		return
+--	end
 --
 --	hl.notification.create({
 --		text = ('Workspace: %s, moved from monitor: %s, to: %s'):format(
@@ -20,4 +22,4 @@
 --			new_monitor.name),
 --		timeout = 4000,
 --	})
-----end)
+--end)

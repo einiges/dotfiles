@@ -33,9 +33,8 @@ M.apply = function ()
 		col = {
 			active_border = { angle = 90, colors = {
 				'rgba(9d0006FF)',
-				'rgba(9d0006FF)',
-				'rgba(9d0006FF)',
-				'rgba(ffffff60)',
+				'rgba(9d000680)',
+				'rgba(ff000000)',
 			}},
 			inactive_border = { colors = {
 				'rgba(ffffff00)'
